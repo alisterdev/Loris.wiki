@@ -9,7 +9,9 @@
   - Selenium (browser automation software) is used in order to run integration tests. To run them on a remote VM, X11 forwarding needs to be used to display GUI on a local machine.
   - Add your integration tests to ```$LORIS$/modules/$MODULE_NAME$/test/$MODULE_NAME$Test.php```
 
-**X11 Overview**
+---
+
+### X11 Overview
 
 In current tutorial X11 is used in order to run an application remotely on the server (VM) and see an associated UI locally (on local machine)
 
