@@ -156,3 +156,9 @@ Under ```$LORIS$/test/``` run:
 
 
 ## 7) Pray 🙏 
+
+...
+
+---
+
+>This tutorial is provided you by **Alex** with special thanks to **Shen**, Stackoverflow and countless hours of debugging! 💪 
