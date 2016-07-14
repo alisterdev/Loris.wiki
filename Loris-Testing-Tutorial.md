@@ -1,7 +1,7 @@
 ## Loris Testing Tutorial
 
 **Step 1: Write a Test Plan**
-  - A test plan consists of a text file containing a set of steps (written in plain English) that a tester needs to follow in order to test the functionality of a given module. These include but are not limited to button and link clicks, display of appropriate results, etc.
+  - A test plan consists of a text file containing a set of steps (written in plain English) that a tester needs to follow in order to test the functionality of a given module. These include but are not limited to permission verification (view/edit), button and link clicks, display of appropriate results, etc.
   - Create your test plan under ```$LORIS$/modules/$MODULE_NAME$/test/TestPlan.md```
   
 **Step 2: Add "integration" tests**
@@ -109,7 +109,7 @@ cd ~ # Home folder can be changed to folder of preference
 sudo wget http://selenium-release.storage.googleapis.com/2.53/selenium-server-stan dalone-2.53.1.jar
 ```
 
-**Step 2: Lunch Selenium Server**
+**Step 2: Launch Selenium Server**
 
 ```bash
 java -jar selenium-server-standalone-2.53.1.jar
