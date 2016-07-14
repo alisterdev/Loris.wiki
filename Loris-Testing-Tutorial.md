@@ -191,6 +191,10 @@ require_once __DIR__ .
  */
 class $ModuleName$Test extends LorisIntegrationTest
 {
+
+    // All functions that start with test...() will be run
+    // for this integration test
+
     /**
      * Test the page load
      *
@@ -209,9 +213,17 @@ class $ModuleName$Test extends LorisIntegrationTest
         $this->assertContains("Browse", $text);
     }
 
+    // Add more tests here
+
 }
 
 ```
+
+>Note: for more examples of integration test files see:
+>
+1. [Document Repository](https://github.com/aces/Loris/blob/16.1-dev/modules/document_repository/test/document_repositoryTest.php)
+2. [Candidate List](https://github.com/aces/Loris/blob/16.1-dev/modules/candidate_list/test/candidate_listTest.php)
+3. Any other existing [Loris module](https://github.com/aces/Loris/blob/16.1-dev/modules/)
 
 ## 7) Run integration tests
 
