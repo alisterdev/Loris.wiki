@@ -1,14 +1,18 @@
 ## Loris Testing Tutorial
 
+>**Note**: Don't forget to replace $ModuleName$ with the actual name of your module
+
+---
+
 **Step 1: Write a Test Plan**
   - A test plan consists of a text file containing a set of steps (written in plain English) that a tester needs to follow in order to test the functionality of a given module. These include but are not limited to permission verification (view/edit), button and link clicks, display of appropriate results, etc
-  - Create your test plan under ```$LORIS$/modules/$MODULE_NAME$/test/TestPlan.md```
+  - Create your test plan under ```$LORIS$/modules/$ModuleName$/test/TestPlan.md```
   
 **Step 2: Add integration tests**
   - Integration tests consist of a set of automated tasks to test the module in the browser. These attempt to automate the execution of common user actions loosely based on those described in the Test Plan
    - ```Note: Attempting to automate as many Test Plan tasks as possible is highly encouraged```
   - Selenium (browser automation software) is used in order to run integration tests. To run them on a remote VM, X11 forwarding needs to be used to display GUI on a local machine
-  - Add your integration tests to ```$LORIS$/modules/$MODULE_NAME$/test/$MODULE_NAME$Test.php```
+  - Add your integration tests to ```$LORIS$/modules/$ModuleName$/test/$ModuleName$Test.php```
 
 ---
 
@@ -151,20 +155,20 @@ Add a module you want to test under ```<testsuite>```
 ```xml
 <testsuite name='Loris Module Integration Tests'>
     ...
-    <directory>../modules/$MODULE$/test/</directory>
+    <directory>../modules/$ModuleName$/test/</directory>
     ...
 </testsuite>
 ```
 
 ## 6) Add your tests
 
-Under ```/modules/$MODULE$/test/``` create a file ```$ModuleName$Test.php``` with the following content:
+Under ```/modules/$ModuleName$/test/``` create a file ```$ModuleName$Test.php``` with the following content:
 
 ```php
 
 <?php
 /**
- * $MODULE_NAME$ automated integration tests
+ * $ModuleName$ automated integration tests
  *
  * PHP Version 5
  *
@@ -179,7 +183,7 @@ require_once __DIR__ .
     "/../../../test/integrationtests/LorisIntegrationTest.class.inc";
 
 /**
- * $MODULE_NAME$ module automated integration tests
+ * $ModuleName$ module automated integration tests
  *
  * PHP Version 5
  *
@@ -202,7 +206,7 @@ class $ModuleName$Test extends LorisIntegrationTest
      */
     public function testPageLoads()
     {
-        $this->safeGet($this->url . '/$MODULE_NAME/');
+        $this->safeGet($this->url . '/$ModuleName$/');
 
         // In order to test the successful page load, retrieve an 
         // element on the page using its css selector and compare its
@@ -231,7 +235,7 @@ Under ```$LORIS$/test/``` run:
 
 ```./integration.sh``` ## runs test for all modules
 
-```./integration.sh $MODULE_NAME$``` ## runs test for a specific module
+```./integration.sh $ModuleName$``` ## runs test for a specific module
 
 
 ## 8) Pray 🙏 
