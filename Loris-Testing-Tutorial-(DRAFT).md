@@ -1,6 +1,10 @@
 ## Loris Testing Tutorial
 
->**Note**: Don't forget to replace $ModuleName$ with the actual name of your module
+>**IMPORTANT**:
+>
+1. The following instructions are in beta. Please report any inconsistencies or unclear information.
+2. Don't forget to replace $LORIS$ with the path to your Loris installation
+3. Don't forget to replace $ModuleName$ with the actual name of your module
 
 ---
 
@@ -162,7 +166,7 @@ Add a module you want to test under ```<testsuite>```
 
 ## 6) Add your tests
 
-Under ```/modules/$ModuleName$/test/``` create a file ```$ModuleName$Test.php``` with the following content:
+Under ```$LORIS$/modules/$ModuleName$/test/``` create a file ```$ModuleName$Test.php``` with the following content:
 
 ```php
 
@@ -233,10 +237,20 @@ class $ModuleName$Test extends LorisIntegrationTest
 
 Under ```$LORIS$/test/``` run:
 
-```./integration.sh``` ## runs test for all modules
+```./integration.sh``` - runs tests for all modules
 
-```./integration.sh $ModuleName$``` ## runs test for a specific module
+```./integration.sh $ModuleName$``` - runs test for a specific module
 
+Expect the following output for passing and failing tests:
+```bash
+
+# Success
+OK (1 test, 1 assertion)
+
+# Fail
+FAILURES!                          
+Tests: X, Assertions: X, Errors: X.
+```
 
 ## 8) Pray 🙏 
 
@@ -244,4 +258,4 @@ Under ```$LORIS$/test/``` run:
 
 ---
 
->This tutorial is provided you by **Alex** with special thanks to **Shen**, StackOverflow and countless hours of debugging! 💪 
+>This tutorial is provided to you by **[Alex](https://github.com/alisterdev)** with special thanks to **[Shen](https://github.com/kongtiaowang)**, StackOverflow and countless hours of debugging! 💪 
