@@ -1,12 +1,13 @@
 ## Loris Testing Tutorial
 
 **Step 1: Write a Test Plan**
-  - A test plan consists of a text file containing a set of steps (written in plain English) that a tester needs to follow in order to test the functionality of a given module. These include but are not limited to permission verification (view/edit), button and link clicks, display of appropriate results, etc.
+  - A test plan consists of a text file containing a set of steps (written in plain English) that a tester needs to follow in order to test the functionality of a given module. These include but are not limited to permission verification (view/edit), button and link clicks, display of appropriate results, etc
   - Create your test plan under ```$LORIS$/modules/$MODULE_NAME$/test/TestPlan.md```
   
-**Step 2: Add "integration" tests**
-  - Integration tests consist of a set of automated tasks to test the module in the browser. These automate the execution of tasks described in Test Plan
-  - Selenium (browser automation software) is used in order to run integration tests. To run them on a remote VM, X11 forwarding needs to be used to display GUI on a local machine.
+**Step 2: Add integration tests**
+  - Integration tests consist of a set of automated tasks to test the module in the browser. These attempt to automate the execution of common user actions loosely based on those described in the Test Plan
+   - ```Note: Attempting to automate as many Test Plan tasks as possible is highly encouraged```
+  - Selenium (browser automation software) is used in order to run integration tests. To run them on a remote VM, X11 forwarding needs to be used to display GUI on a local machine
   - Add your integration tests to ```$LORIS$/modules/$MODULE_NAME$/test/$MODULE_NAME$Test.php```
 
 ---
@@ -155,7 +156,64 @@ Add a module you want to test under ```<testsuite>```
 </testsuite>
 ```
 
-## 6) Run integration tests
+## 6) Add your tests
+
+Under ```/modules/$MODULE$/test/``` create a file ```$ModuleName$Test.php``` with the following content:
+
+```php
+
+<?php
+/**
+ * $MODULE_NAME$ automated integration tests
+ *
+ * PHP Version 5
+ *
+ * @category Test
+ * @package  Loris
+ * @author   John Appleseed <jappleseed.mcin@gmail.com>
+ * @license  http://www.gnu.org/licenses/gpl-3.0.txt GPLv3
+ * @link     https://github.com/aces/Loris
+ */
+
+require_once __DIR__ .
+    "/../../../test/integrationtests/LorisIntegrationTest.class.inc";
+
+/**
+ * $MODULE_NAME$ module automated integration tests
+ *
+ * PHP Version 5
+ *
+ * @category Test
+ * @package  Loris
+ * @author   John Appleseed <jappleseed.mcin@gmail.com>
+ * @license  http://www.gnu.org/licenses/gpl-3.0.txt GPLv3
+ * @link     https://github.com/aces/Loris
+ */
+class $ModuleName$Test extends LorisIntegrationTest
+{
+    /**
+     * Test the page load
+     *
+     * @return void
+     */
+    public function testPageLoads()
+    {
+        $this->safeGet($this->url . '/$MODULE_NAME/');
+
+        // In order to test the successful page load, retrieve an 
+        // element on the page using its css selector and compare its
+        // text to the asserted value. 
+        // (e.g. retrieve Browse string from browse tab)
+        $selector = WebDriverBy::cssSelector("#tab-browse");
+        $text = $this->webDriver->findElement($selector)->getText();
+        $this->assertContains("Browse", $text);
+    }
+
+}
+
+```
+
+## 7) Run integration tests
 
 Under ```$LORIS$/test/``` run:
 
@@ -164,7 +222,7 @@ Under ```$LORIS$/test/``` run:
 ```./integration.sh $MODULE_NAME$``` ## runs test for a specific module
 
 
-## 7) Pray 🙏 
+## 8) Pray 🙏 
 
 ...
 
