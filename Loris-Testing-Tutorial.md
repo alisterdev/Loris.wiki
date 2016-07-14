@@ -39,6 +39,12 @@ Once you launch X11 locally and SSH to VM using -X option, you could forward req
 
 ## Setup on remote Virtual Machine
 
+### 0) Login
+
+- SSH to your VM using ```-X``` parameter 
+- i.e ```ssh -X user@localhost```
+
+
 ### 1) Install X11
 
 ```bash
@@ -92,8 +98,7 @@ Running ```firefox``` command should open a new firefox window in local instance
 
 >**Prerequisite**: you need to have Java installed
 
-**Step 0: Login**
-
+>**Important**: make sure you are logged in to SSH with -X option
 - SSH to your VM using ```-X``` parameter 
 - i.e ```ssh -X user@localhost```
 
