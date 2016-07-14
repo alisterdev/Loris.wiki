@@ -95,7 +95,7 @@ sudo ln -s /opt/firefox45/firefox /usr/bin/firefox
 
 Running ```firefox``` command should open a new firefox window in local instance of X11
 
->Note: if you get a "DISPLAY" error, go back to step 1 setup on local machine :(
+>**Note**: If you get a "DISPLAY" error, go back to step 1 setup on local machine :(
 
 ---
 
