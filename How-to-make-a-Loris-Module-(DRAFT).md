@@ -4,14 +4,12 @@ In loris, all active modules are shown as submenu items in the main menu on top 
 
 In order to create a new module:
 
-## 1) Create a folder corresponding to your module name under ```$LORIS$/modules/```
+## 1) Create directory structure
 
->**Important**: the name you choose for the module will be used as a descriptive URL to access the module, so it is important to have a short and descriptive name (i.e media)
+1. Create new folder corresponding to your module name under ```$LORIS$/modules/```
+  - **Important**: the name you choose for the module will be used as a descriptive URL to access the module, so it is important to have a short and descriptive name (i.e media)
+2. Create the remaining folder as seen below:
 
-## 2) Module hierarchy
-
-
-Directory structure:
 ```js
 ├── ajax/  //contains PHP scripts that are often used to make AJAX request and retrieve info bypassing Loris Page hierarchy
 │
@@ -37,9 +35,18 @@ Directory structure:
 
 
 
-## 3) Code
+## 2) Add required files
 
-## 4) Test
+// TODO
+
+## 3) Test
+
+
+// TODO
+
+---
+
+**Notes:**
 
 - To access your new module, go to ```$LORIS$/$ModuleName$/```
 - **Note**: all Loris URLs must end with a backslash
