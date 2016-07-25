@@ -1,34 +1,33 @@
-Loris module consist of a group of pages that solve a specific issue or assist in doing a specific task.
+## Overview
 
-In loris, all active modules are shown as submenu items in the main menu on top of the page. Example of modules include Document Repository, Candidate List, Imaging Browse, etc
+A Loris module consists of a group of pages that solve a specific issue or assist in doing a specific task. In Loris, all active modules are shown as submenu items in the main menu on top of the page. Examples of modules include ```Document Repository```, ```Candidate List```, ```Imaging Browser``` ...
 
-In order to create a new module:
+>The following tutorial outlines a set of steps to follow in order to create a new Loris module. 
+
+---
 
 ## 1) Create directory structure
 
-1. Create new folder corresponding to your module name under ```$LORIS$/modules/```
+1. Create a new folder corresponding to your module name under ```$LORIS$/modules/```
   - **Important**: the name you choose for the module will be used as a descriptive URL to access the module, so it is important to have a short and descriptive name (i.e media)
-2. Create the remaining folder as seen below:
+2. Create remaining folders inside the module according to the following tree structure:
 
 ```js
-├── ajax/  //contains PHP scripts that are often used to make AJAX request and retrieve info bypassing Loris Page hierarchy
+├── ajax/       // PHP files used to make AJAX requests to retrieve information bypassing Loris page router
 │
-├──css/    //contains css files relevant for the module
+├── css/        // CSS files used by the module
 │
-├──js/     //compiled React files in vanilla javascript that are served to the browser
+├── js/         // Compiled React files (vanilla javascript) that are served to the browser
 │
-├──jsx/    //contains React files that are later compiled in plain javascript files under ```js/```
+├── jsx/        // Original React files (JSX) - must be compiled
 │
-├── php/   //contains php scripts that retrieve necessary info for the 
-│   │
-│   ├── NDB_Menu_Filter_$ModuleName$ 
-│   ├── NDB_Form_$ModuleName$
+├── php/        // PHP classes used to render m
 │  
-├──templates/  //contains all Smarty (.tpl) files with markup that renders the pages of the module 
+├── templates/  // Smarty files (.tpl) that define page markup (HTML)
 │
-├──test/  //contains the Test Plan and integration tests for the current module
+├── test/       // Test Plan and Integration Tests for the current module
 │
-├──README.md //it is advised to include a README under the module root directory with a brief description of what the module is and what it does 
+├── README.md   // Brief description of what the module is and what it does 
 │
 ```
 
@@ -37,7 +36,18 @@ In order to create a new module:
 
 ## 2) Add required files
 
-// TODO
+The most basic version of a module will require 1 php file to retrieve information from database and 1 .tpl file to render the page.
+
+
+Common files:
+
+**PHP**
+- NDB_Menu_Filter_$ModuleName$
+- NDB_Form_$ModuleName$ extends NDB_Form - 
+
+**TPL**
+- form_$ModuleName$ - tpl associated with NDB_Form_$ModuleName$
+- menu_$ModuleName$ - tpl associated with NDB_Menu_Filter_$ModuleName$
 
 ## 3) Test
 
@@ -46,13 +56,19 @@ In order to create a new module:
 
 ---
 
+## Loris URLs
+
+1. To access your new module, go to ```$LORIS$/$ModuleName$/```
+
+>**Note:** all URLs must end with a backslash ```/``` 
+
+2. Different information can be rendered by the page based on the parameters received in the QueryString
+
+
+
 **Notes:**
 
-- To access your new module, go to ```$LORIS$/$ModuleName$/```
-- **Note**: all Loris URLs must end with a backslash
 
-Everytime you link to a module or page: 
-- {$baseurl}/$something/
 
 - When CandID is specified eg. for timepointList: https://github.com/aces/Loris/pull/1629/files
 
