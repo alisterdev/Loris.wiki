@@ -1,6 +1,6 @@
 ## Overview
 
-A Loris module consists of a group of pages that solve a specific issue or assist in doing a specific task. In Loris, all active modules are shown as submenu items in the main menu on top of the page. Examples of modules include ```Document Repository```, ```Candidate List```, ```Imaging Browser``` ...
+A Loris module consists of a group of pages that perform a specific function or assist with a specific task. In Loris, all active modules are shown as submenu items in the main menu on top of the page. Examples of modules include ```Document Repository```, ```Candidate List (Access Profiles)```, ```Imaging Browser``` ...
 
 >The following tutorial outlines a set of steps to follow in order to create a new Loris module. 
 
@@ -70,4 +70,4 @@ In Javascript, a global `loris` variable has a baseUrl property which you can us
 ```
 ... = loris.BaseURL + "/$ModuleName$/";
 ```
-**Important**: The base url does not contain trailling slash, so every link to a specific module should start with slash as shown above.
+**Important**: The base url does not contain trailing slash, so every link to a specific module should start with slash as shown above.
