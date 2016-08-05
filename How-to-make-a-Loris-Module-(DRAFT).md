@@ -1,10 +1,18 @@
-## Overview
+> **Note:** If you are looking for information about how to **adapt** or **override a module**, please see [[Code Customization]]❗
+
+---
+
+## 📝  Overview
 
 A Loris module consists of a group of pages that perform a specific function or assist with a specific task. In Loris, all active modules are shown as submenu items in the main menu on top of the page. Examples of modules include ```Document Repository```, ```Candidate List (Access Profiles)```, ```Imaging Browser``` ...
 
->The following tutorial outlines a set of steps to follow in order to create a new Loris module. 
+>**Note to contributors:** In order to contribute a new module to Loris, you must first **fork our repository** and checkout a new branch based on the current development branch (currently `17.0-dev`). 
+>
+After creating your module, push the branch to your fork of `Loris` and create a **pull request** to the current development branch under `aces/Loris`
 
 ---
+
+*The following tutorial outlines a set of steps to follow in order to create a new Loris module.*
 
 ## 1) Create directory structure
 
@@ -51,23 +59,11 @@ The most basic version of a module will require a single `php` file to retrieve 
 
 >For an example of this implementation module, see [Media](https://github.com/aces/Loris/tree/16.1-dev/modules/media)
 
-## 3) Test
+## 3) Access module in Loris
 
 Once you created the modules as described above, go to `$LORIS$/$ModuleName$` to see your newly created page
 
->**Note 1:** All URLs must end with a backslash ```/``` 
+For more info see: [How Loris URLs work]()
 
->**Note 2:** Query string parameters can be passed to any URL in the format `$LORIS$/$ModuleName$?key=value`. This parameters can be accessed in PHP using a standard `$_GET` object.
+## 4) 
 
->**Note 3:** When implementing links to different parts of the module, always use relative URLs instead of absolute URLs. 
-In PHP, you can get $baseURL as such: 
-```
-$factory = NDB_Factory::singleton();
-$baseURL = $factory->settings()->getBaseURL();
-... = $baseURL . "/$ModuleName$/...";
-```
-In Javascript, a global `loris` variable has a baseUrl property which you can use as such:
-```
-... = loris.BaseURL + "/$ModuleName$/";
-```
-**Important**: The base url does not contain trailing slash, so every link to a specific module should start with slash as shown above.
