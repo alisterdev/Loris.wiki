@@ -8,8 +8,8 @@ The list is continuosly expanding, so watch out for updates.
 
 ### Summary
 
-1. [StaticDataTable.js](#StaticDataTable)
-2. [DynamicDataTable.js](#DynamicDataTable)
+1. [StaticDataTable.js](#staticdatatable)
+2. [DynamicDataTable.js](#dynamicdatatable)
 3. Form.js
     - FormElement
     - SelectElement
