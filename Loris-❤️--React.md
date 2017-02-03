@@ -1,12 +1,14 @@
 ## Guide to Loris React components
 
-You can find a set of reusable components under jsx/ directory of your Loris installation
+>**Note**: this guide assume a basic understanding of React concepts and lifecycle.  
+>For React documentation **[click here](https://facebook.github.io/react/docs/hello-world.html)**
 
-The list is continuosly expanding, so watch out for updates.
+You can find a set of reusable components under `jsx/` directory of your Loris installation.
+The list is continuously expanding, so watch out for updates.
 
 ---
 
-### Summary
+### Table of Contents
 
 1. [StaticDataTable.js](#staticdatatable)
 2. [DynamicDataTable.js](#dynamicdatatable)
@@ -33,17 +35,18 @@ The list is continuosly expanding, so watch out for updates.
 
 ### StaticDataTable
 
-Static Data Table displays a set of data that is receives via props.
+Static Data Table displays a set of data that is receives via props.  
+Optional props are in `[]` brackets.
 
-Props:
+**Props**:
 - `Headers`: an array of headers of the given Table
 - `Data`: an array of Data to be shown in the Table
-- `RowNumLabel`: the string displayed as the header of the first column of every table (By default: 'No.')
-- `getFormattedCell`: a function that returns a JSX element for a table cell `<td></td>`.
-Takes parameters of the form: `function formatColumn(column, cell, rowData, rowHeaders){}`
-- `freezeColumn`: name of the column that stays in place when table is scrolled horizontally
-- `RowNameMap`: map of row names?
-- `Filter`: an object used to filter displayed data
+- `[RowNumLabel]`: the string displayed as the header of the first column of every table (By default: 'No.')
+- `[getFormattedCell]`: a function that returns a JSX element for a table cell `<td></td>`.
+  - Takes parameters of the form: `function formatColumn(column, cell, rowData, rowHeaders){}`
+- `[freezeColumn]`: name of the column that stays in place when table is scrolled horizontally
+- `[RowNameMap]`: map of row names?
+- `[Filter]`: an object used to filter displayed data
 
 Common usage:
 
@@ -56,7 +59,7 @@ Common usage:
 />
 ```
 
->Note: `formatColumn()` is usually declared in a separate file, typically named `columnFormatter.js`
+>**Note**: `formatColumn()` is usually declared in a separate file, typically named `columnFormatter.js`
 
 ---
 
@@ -64,13 +67,13 @@ Common usage:
 
 `DynamicDataTable` is a wrapper around `StaticDataTable`
 
-Instead of raw data, it expects a URL pointing to JSON data which it retrieves and passes down to `StaticDataTable`
+Instead of raw `Data` and `Headers`, it expects a URL pointing to JSON data which it retrieves and passes down to `StaticDataTable`. All other properties are the same as in `StaticDataTable` as they are passed down to it.
 
-```
+```js
 <DynamicDataTable
-  DataURL: "https://loris.ca/media/?format=json",
-  getFormattedCell: formatColumn,
-  freezeColumn: "File Name"
+  DataURL="https://loris.ca/media/?format=json",
+  getFormattedCell={formatColumn},
+  freezeColumn="File Name"
 />
 ```
 
