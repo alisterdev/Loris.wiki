@@ -10,7 +10,7 @@ The list is continuosly expanding, so watch out for updates.
 
 1. [StaticDataTable.js](#staticdatatable)
 2. [DynamicDataTable.js](#dynamicdatatable)
-3. Form.js
+3. [Form.js](#form)
     - FormElement
     - SelectElement
     - TextboxElement
@@ -36,14 +36,14 @@ The list is continuosly expanding, so watch out for updates.
 Static Data Table displays a set of data that is receives via props.
 
 Props:
-- Headers: an array of headers of the given Table
-- Data: an array of Data to be shown in the Table
-- RowNumLabel: the string displayed as the header of the first column of every table (By default: 'No.')
-- getFormattedCell: a function that returns a JSX element for a table cell `<td></td>`.
+- `Headers`: an array of headers of the given Table
+- `Data`: an array of Data to be shown in the Table
+- `RowNumLabel`: the string displayed as the header of the first column of every table (By default: 'No.')
+- `getFormattedCell`: a function that returns a JSX element for a table cell `<td></td>`.
 Takes parameters of the form: `function formatColumn(column, cell, rowData, rowHeaders){}`
-- freezeColumn: name of the column that stays in place when table is scrolled horizontally
-- RowNameMap: map of row names?
-- Filter: an object used to filter displayed data
+- `freezeColumn`: name of the column that stays in place when table is scrolled horizontally
+- `RowNameMap`: map of row names?
+- `Filter`: an object used to filter displayed data
 
 Common usage:
 
@@ -58,4 +58,19 @@ Common usage:
 
 >Note: `formatColumn()` is usually declared in a separate file, typically named `columnFormatter.js`
 
+---
+
+### DynamicDataTable
+
+`DynamicDataTable` is a wrapper around `StaticDataTable`
+
+Instead of raw data, it expects a URL pointing to JSON data which it retrieves and passes down to `StaticDataTable`
+
+```
+<DynamicDataTable
+  DataURL: "https://loris.ca/media/?format=json",
+  getFormattedCell: formatColumn,
+  freezeColumn: "File Name"
+/>
+```
 
