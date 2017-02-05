@@ -1,15 +1,19 @@
+<!-- Last updated: 2017/02/05 // Loris 17.1 -->
+
 ## Guide to Loris React components
 
 >**Note**: this guide assume a basic understanding of React concepts and lifecycle.  
 >For React documentation **[click here](https://facebook.github.io/react/docs/hello-world.html)**
 
+
 You can find a set of reusable components under `jsx/` directory of your Loris installation.
 The list is continuously expanding, so watch out for updates.
+
 
 ---
 
 ### Table of Contents
-
+<!-- Remove "new" badges after 3 months of usage -->
 1. [StaticDataTable.js](#staticdatatable)
 2. [DynamicDataTable.js](#dynamicdatatable)
 3. [Form.js](#form)
@@ -23,9 +27,9 @@ The list is continuously expanding, so watch out for updates.
     - [StaticElement](#staticelement)
     - [ButtonElement](#buttonelement)
     - [LorisElement](#loriselement)
-4. [FilterForm.js](#filterform)
-5. [Tabs.js](#tabs)
-6. [Panel.js](#panel)
+4. [FilterForm.js](#filterform) :new:
+5. [Tabs.js](#tabs) :new:
+6. [Panel.js](#panel) :new:
 7. [Breadcrumbs.js](#breadcrumbs)
 8. [PaginationLinks.js](#paginationlinks)
 9. [Markdown.js](#markdown)
