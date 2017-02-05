@@ -13,23 +13,23 @@ The list is continuously expanding, so watch out for updates.
 1. [StaticDataTable.js](#staticdatatable)
 2. [DynamicDataTable.js](#dynamicdatatable)
 3. [Form.js](#form)
-    - FormElement
-    - SelectElement
-    - TextboxElement
-    - TextareaElement
-    - DateElement
-    - NumericElement
-    - FileElement
-    - StaticElement
-    - ButtonElement
-    - LorisElement
-4. FilterForm.js
-5. Tabs.js
-6. Panel.js
-7. Breadcrumbs.js
-8. PaginationLinks.js
-9. Markdown.js
-10. MultiSelectDropdown.js (Currently only used by DQT, ask Jordan for details)
+    - [FormElement](#formelement)
+    - [SelectElement](#selectelement)
+    - [TextboxElement](#textboxelement)
+    - [TextareaElement](#textareaelement)
+    - [DateElement](#dateelement)
+    - [NumericElement](#numericelement)
+    - [FileElement](#fileelement)
+    - [StaticElement](#staticelement)
+    - [ButtonElement](#buttonelement)
+    - [LorisElement](#loriselement)
+4. [FilterForm.js](#filterform)
+5. [Tabs.js](#tabs)
+6. [Panel.js](#panel)
+7. [Breadcrumbs.js](#breadcrumbs)
+8. [PaginationLinks.js](#paginationlinks)
+9. [Markdown.js](#markdown)
+10. [MultiSelectDropdown.js](#multiselectdropdown) (Currently only used by DQT, ask Jordan for details)
 
 ----
 
@@ -78,4 +78,80 @@ Instead of raw `Data` and `Headers`, it expects a URL pointing to JSON data whic
   freezeColumn="File Name"
 />
 ```
+
+---
+
+### Form
+
+Form.js contains a collection of components commonly used to built interactive forms.
+
+### FormElement
+FormElement is a react wrapper around HTML `<form>` element, adding dynamic functionality, such as:
+..., ..., ... 
+
+### SelectElement
+SelectElement is a react wrapper around HTML `<select>`, adding dynamic functionality, such as:
+..., ...
+
+### TextboxElement
+TextboxElement is a react wrapper around HTML `<input type="text">`, adding dynamic functionality, such as: ..., ...
+
+### TextareaElement
+TextareaElement element is a react wrapper around HTML `<textarea>`, adding dynamic functionality, such as: ..., ...
+
+### DateElement
+DateElement is a react wrapper around HTML `<input type="date">`, adding dynamic functionality, such as: ..., ...
+
+
+### NumericElement
+NumericElement is a react wrapper around HTML `<input type="number">`, adding dynamic functionality, such as: ..., ...
+
+### FileElement
+FileElement renders custom HTML used to upload files
+
+### StaticElement
+StaticElement is a react wrapper around HTML `<label>`...
+
+### ButtonElement
+ButtonElement  is a react wrapper around HTML `<button>`, adding dynamic functionality, such as: ..., ...
+
+### LorisElement
+Loris element is a generic component that receives a type and renders an appropriate component from the list above.
+
+---
+
+### FilterForm
+
+Wrapper around Form wrapper
+
+---
+
+### Tabs
+
+Wrapper around bootstrap tabs
+
+---
+
+### Panel
+Wrapper around bootstrap panel
+
+---
+
+### Breadcrumbs
+Wrapper around bootstrap breadcrumbs used for Loris navigation
+
+---
+
+### PaginationLinks
+Component used by StaticDataTable to add pagination to table results 
+
+---
+
+### Markdown
+Used to render markdown text
+
+---
+
+### MultiSelectDropdown
+Used by DQT for ...some reason
 
