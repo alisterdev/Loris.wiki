@@ -42,15 +42,15 @@ The list is continuously expanding, so watch out for updates.
 Static Data Table displays a set of data that is receives via props.  
 Optional props are in `[]` brackets.
 
-| Props                | Description                              |
-| :------------------- | ---------------------------------------- |
-| `Headers`            | Array of headers of the given Table      |
-| `Data`               | Array of Data to be shown in the Table   |
-| `[RowNumLabel]`      | String displayed as the header of the first column of every table (By default: 'No.') |
-| `[getFormattedCell]` | Function that returns a JSX element for a table cell.  Takes parameters of the form: `function formatColumn(column, cell, rowData, rowHeaders){}`|
-| `[freezeColumn]`     | name of the column that stays in place when table is scrolled horizontally |
-| `[RowNameMap]`       | Map of row names?                        |
-| `[Filter]`           | Object used to filter displayed data     |
+| Props                | Type       | Description                              |
+| :------------------- | ---------- | ---------------------------------------- |
+| `Headers`            | `array`    | Headers of the given table               |
+| `Data`               | `array`    | Data to be shown in the table            |
+| `[RowNumLabel]`      | `string`   | Header of the first column of every table (**Default**: 'No.') |
+| `[getFormattedCell]` | `function` | **Signature**: `function formatColumn(column, cell, rowData, rowHeaders){}` <br> **Return**:  JSX element for a table cell |
+| `[freezeColumn]`     | `string`   | Name of the column that stays in place when table is scrolled horizontally |
+| `[RowNameMap]`       | ???        | ???                                      |
+| `[Filter]`           | `object`   | Object used to filter displayed data     |
 
 
 
