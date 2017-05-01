@@ -11,6 +11,7 @@ Loris allows users to use `Google reCAPTCHA V2` to protect public pages from spa
 >**Note**: A project needs to have reCAPTCHA keys set in `Configuration` module in order to use this functionality.  
 Follow [set up](#set-up) instruction below to set the keys.
 
+---
 
 ## Set up
 
@@ -30,6 +31,8 @@ Follow [set up](#set-up) instruction below to set the keys.
 <p align="center">
   <img src="https://cloud.githubusercontent.com/assets/6627543/25593293/fa667da8-2e89-11e7-95ff-5c4b9b98b808.png" alt="Loris Configuration Module"/>
 </p>
+
+---
 
 ## Add reCAPTCHA to Loris pages
 
@@ -70,7 +73,6 @@ if (isset($_POST['g-recaptcha-response']) && isset($reCAPTCHAPrivate)) {
     }
 }
 ```
-
 
 ---
 
