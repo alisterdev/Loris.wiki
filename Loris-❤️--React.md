@@ -2,8 +2,8 @@
 
 ## Guide to Loris React components
 
->**Note**: this guide assume a basic understanding of React concepts and lifecycle.  
->For React documentation **[click here](https://facebook.github.io/react/docs/hello-world.html)**
+>**Note**: this guide assumes a basic understanding of React concepts and lifecycle.  
+>For React documentation **[click here](https://facebook.github.io/react/docs/hello-world.html)**.
 
 
 You can find a set of reusable components under `jsx/` directory of your Loris installation.
